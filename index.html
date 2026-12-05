@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Hora atual</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --fundo: #0b1f3a;
+      --texto: #f2f5fa;
+      --suave: #a9b8cf;
+    }
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+    body {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background: var(--fundo);
+      color: var(--texto);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      text-align: center;
+    }
+    #relogio {
+      font-size: clamp(4rem, 20vw, 16rem);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: -0.02em;
+      line-height: 1;
+    }
+    #data {
+      margin: 0;
+      font-size: clamp(1rem, 3vw, 1.5rem);
+      color: var(--suave);
+    }
+    #data::first-letter {
+      text-transform: uppercase;
+    }
+  </style>
+</head>
+<body>
+  <time id="relogio" aria-live="off"></time>
+  <p id="data"></p>
+
+  <script>
+    const relogio = document.getElementById('relogio');
+    const data = document.getElementById('data');
+
+    const formatoHora = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+    const formatoData = { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' };
+
+    function atualizar() {
+      const agora = new Date();
+      relogio.textContent = agora.toLocaleTimeString('pt-BR', formatoHora);
+      relogio.dateTime = agora.toISOString();
+      data.textContent = agora.toLocaleDateString('pt-BR', formatoData);
+
+      // Agenda a próxima atualização para a virada exata do próximo segundo,
+      // evitando o atraso acumulado de um setInterval de 1000 ms.
+      setTimeout(atualizar, 1000 - (Date.now() % 1000));
+    }
+
+    atualizar();
+  </script>
+</body>
+</html>
